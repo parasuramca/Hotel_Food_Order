@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Traditional Food Factory - Gourmet Hotel Food Ordering Portal. Order delicious dishes straight to your hotel room or table.">
+    <title>Traditional Food Factory - Gourmet Hotel Food Order</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo">
+                TRADITIONAL <span class="logo-accent">FOOD FACTORY</span>
+                <span class="logo-sub">Gourmet TN Dining</span>
+            </div>
+            <nav class="header-nav">
+                <a href="#menu-section" class="nav-link active">Menu</a>
+                <a href="#tracker-section" id="nav-tracker-link" class="nav-link hidden">Track Order</a>
+                <a href="admin.html" class="nav-link admin-btn">Staff Portal</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-subtitle">In-Room & Restaurant Dining</span>
+            <h1 class="hero-title">Exquisite Culinary Delights Delivered</h1>
+            <p class="hero-description">Experience five-star gastronomy from the comfort of your room or table. Browse our chef's curated menu and place your order instantly.</p>
+            <a href="#menu-section" class="cta-button">Browse Menu</a>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Menu Section -->
+        <section id="menu-section" class="menu-section">
+            <div class="section-header">
+                <h2>Our Exquisite Menu</h2>
+                <div class="search-bar-container">
+                    <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                    <input type="text" id="menu-search-input" placeholder="Search for dishes, ingredients...">
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="categories-filter" id="categories-container">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="Appetizers">Appetizers</button>
+                <button class="category-btn" data-category="Mains">Main Course</button>
+                <button class="category-btn" data-category="Desserts">Desserts</button>
+                <button class="category-btn" data-category="Beverages">Beverages</button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="menu-grid" id="menu-items-grid">
+                <!-- Dynamically populated via JS -->
+                <div class="loading-spinner-container">
+                    <div class="spinner"></div>
+                    <p>Preparing menu selections...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Track Order Section -->
+        <section id="tracker-section" class="tracker-section hidden">
+            <div class="tracker-card glass-panel">
+                <div class="tracker-header">
+                    <h2>Track Your Order</h2>
+                    <span class="order-id-badge" id="tracker-order-id">Order ID: -</span>
+                </div>
+                
+                <!-- Status Timeline -->
+                <div class="status-timeline">
+                    <div class="status-step" id="step-PENDING">
+                        <div class="step-icon-wrapper">
+                            <svg class="step-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                        </div>
+                        <span class="step-label">Received</span>
+                        <span class="step-time" id="time-PENDING">-</span>
+                    </div>
+                    <div class="status-step" id="step-PREPARING">
+                        <div class="step-icon-wrapper">
+                            <svg class="step-icon" viewBox="0 0 24 24"><path d="M8.1 14.1l-2.5-2.5 1.4-1.4 2.5 2.5-1.4 1.4zm6-6l-2.5-2.5 1.4-1.4 2.5 2.5-1.4 1.4zM12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 1-8-2.6-8-7s3.6-8 8-8 8 3.6 8 8-3.6 7-8 7z"/></svg>
+                        </div>
+                        <span class="step-label">In Kitchen</span>
+                        <span class="step-time" id="time-PREPARING">-</span>
+                    </div>
+                    <div class="status-step" id="step-COMPLETED">
+                        <div class="step-icon-wrapper">
+                            <svg class="step-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                        </div>
+                        <span class="step-label">Served</span>
+                        <span class="step-time" id="time-COMPLETED">-</span>
+                    </div>
+                </div>
+
+                <div class="tracker-details">
+                    <div class="details-row">
+                        <span>Customer:</span>
+                        <strong id="tracker-customer-name">-</strong>
+                    </div>
+                    <div class="details-row">
+                        <span>Table/Room:</span>
+                        <strong id="tracker-table-number">-</strong>
+                    </div>
+                    <div class="details-row">
+                        <span>Total Price:</span>
+                        <strong class="text-accent" id="tracker-total-price">₹0.00</strong>
+                    </div>
+                </div>
+
+                <div class="tracker-items-list" id="tracker-items-summary">
+                    <!-- Summary of ordered items -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>&copy; 2026 Traditional Food Factory. All rights reserved. Room service operating 24/7.</p>
+    </footer>
+
+    <!-- Floating Cart Button -->
+    <button class="floating-cart-btn" id="cart-drawer-trigger">
+        <span class="cart-icon-wrapper">
+            <svg class="cart-icon" viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.9 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            <span class="cart-badge" id="cart-item-count">0</span>
+        </span>
+        <span class="cart-btn-text">View Order</span>
+    </button>
+
+    <!-- Side Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer glass-panel" id="cart-drawer">
+        <div class="drawer-header">
+            <h3>Your Selection</h3>
+            <button class="close-drawer-btn" id="cart-drawer-close">
+                <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+        </div>
+
+        <div class="drawer-content">
+            <!-- Cart Items List -->
+            <div class="cart-items-list" id="cart-items-container">
+                <!-- Dynamically populated -->
+                <div class="empty-cart-message">
+                    <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                    <p>Select delicious dishes from the menu to build your order.</p>
+                </div>
+            </div>
+
+            <!-- Summary & Form -->
+            <div class="checkout-footer" id="checkout-section">
+                <div class="bill-summary">
+                    <div class="bill-row">
+                        <span>Subtotal</span>
+                        <span id="bill-subtotal">₹0.00</span>
+                    </div>
+                    <div class="bill-row">
+                        <span>Service Tax & VAT (10%)</span>
+                        <span id="bill-tax">₹0.00</span>
+                    </div>
+                    <hr class="bill-divider">
+                    <div class="bill-row total-row">
+                        <span>Grand Total</span>
+                        <span class="text-accent" id="bill-total">₹0.00</span>
+                    </div>
+                </div>
+
+                <!-- Checkout Form -->
+                <form id="checkout-form" class="checkout-form">
+                    <div class="form-group">
+                        <label for="customerName">Guest Name</label>
+                        <input type="text" id="customerName" placeholder="e.g. Alexander Mercer" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tableNumber">Room or Table Number</label>
+                        <input type="text" id="tableNumber" placeholder="e.g. Room 402 or Table 12" required>
+                    </div>
+                    <button type="submit" class="submit-order-btn" id="place-order-submit-btn">Place Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-notification hidden" id="toast">
+        <span class="toast-message" id="toast-message">Item added to your order</span>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>

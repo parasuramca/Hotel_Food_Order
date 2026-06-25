@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Traditional Food Factory Staff Portal. Manage customer food orders and menu items.">
+    <title>Traditional Food Factory Staff Portal - Order & Menu Management</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="admin-body">
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo">
+                TRADITIONAL <span class="logo-accent">FOOD FACTORY</span>
+                <span class="logo-sub">Staff Management Portal</span>
+            </div>
+            <nav class="header-nav">
+                <button id="tab-orders-btn" class="nav-link active">Active Orders</button>
+                <button id="tab-menu-btn" class="nav-link">Manage Menu</button>
+                <a href="index.html" class="nav-link admin-btn">Customer View</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container admin-container">
+        
+        <!-- Active Orders View -->
+        <section id="orders-section" class="admin-section">
+            <div class="section-header">
+                <h2>Customer Orders Board</h2>
+                <div class="filter-controls">
+                    <button class="filter-btn active" data-filter="ALL">All Active</button>
+                    <button class="filter-btn" data-filter="PENDING">Pending</button>
+                    <button class="filter-btn" data-filter="PREPARING">Preparing</button>
+                    <button class="filter-btn" data-filter="COMPLETED">Completed</button>
+                </div>
+            </div>
+
+            <!-- Kanban/Grid of Orders -->
+            <div class="orders-board-grid" id="orders-board-grid">
+                <!-- Dynamically populated orders -->
+                <div class="loading-spinner-container">
+                    <div class="spinner"></div>
+                    <p>Loading active orders...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Manage Menu View -->
+        <section id="menu-management-section" class="admin-section hidden">
+            <div class="section-header">
+                <h2>Menu Inventory Management</h2>
+                <button class="cta-button" id="open-add-modal-btn">Add New Dish</button>
+            </div>
+
+            <!-- Menu Table / Cards -->
+            <div class="admin-menu-list glass-panel" id="admin-menu-list">
+                <div class="menu-table-responsive">
+                    <table class="menu-table">
+                        <thead>
+                            <tr>
+                                <th>Item Image</th>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Availability Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="menu-table-body">
+                            <!-- Dynamically populated menu rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add/Edit Dish Modal Overlay -->
+    <div class="modal-overlay hidden" id="dish-modal-overlay"></div>
+    <div class="modal-container glass-panel hidden" id="dish-modal">
+        <div class="modal-header">
+            <h3 id="modal-title">Add Premium Dish</h3>
+            <button class="close-modal-btn" id="close-modal-btn">
+                <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+        </div>
+        <form id="dish-form" class="modal-form">
+            <input type="hidden" id="dish-id">
+            <div class="form-group">
+                <label for="dish-name">Dish Name</label>
+                <input type="text" id="dish-name" placeholder="e.g. Garlic Baked Lobsters" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="dish-category">Category</label>
+                    <select id="dish-category" required>
+                        <option value="Appetizers">Appetizers</option>
+                        <option value="Mains">Main Course</option>
+                        <option value="Desserts">Desserts</option>
+                        <option value="Beverages">Beverages</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dish-price">Price (₹)</label>
+                    <input type="number" id="dish-price" step="0.01" min="0" placeholder="15.99" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="dish-description">Description</label>
+                <textarea id="dish-description" rows="3" placeholder="Describe the item's ingredients, plating, and taste profile..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="dish-image">Image Filename/URL</label>
+                <input type="text" id="dish-image" placeholder="e.g. /images/truffle_pasta.png" value="/images/truffle_pasta.png">
+                <span class="help-text">Default local paths: /images/spring_rolls.png, /images/truffle_pasta.png, /images/lava_cake.png, /images/mango_mojito.png</span>
+            </div>
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="dish-available" checked>
+                <label for="dish-available">Make available immediately on menu</label>
+            </div>
+            <button type="submit" class="submit-order-btn" id="modal-submit-btn">Save Dish</button>
+        </form>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-notification hidden" id="toast">
+        <span class="toast-message" id="toast-message">Status updated successfully</span>
+    </div>
+
+    <!-- Admin Logic JavaScript -->
+    <script src="js/admin.js"></script>
+</body>
+</html>
